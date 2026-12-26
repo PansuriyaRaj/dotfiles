@@ -36,8 +36,8 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local fileManager = "pcmanfm"
+local menu        = "noctalia msg panel-toggle launcher"
 
 
 -------------------
@@ -54,6 +54,9 @@ local menu        = "hyprlauncher"
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
+
+-- Noctalia: bar, launcher and notifications
+hl.on("hyprland.start", function () hl.exec_cmd("noctalia") end)
 
 
 -------------------------------
