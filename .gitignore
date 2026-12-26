@@ -1,0 +1,15 @@
+# Files the apps write by themselves
+config/fish/fish_variables
+config/micro/buffers/
+config/micro/backups/
+config/vlc/vlc-qt-interface.conf
+
+# Noctalia makes these again whenever the theme changes
+config/hypr/noctalia.lua
+config/kitty/themes/noctalia.conf
+
+# Safety net for private files and leftovers
+*.key
+*.pem
+.env
+*.bak
