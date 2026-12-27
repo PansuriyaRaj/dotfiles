@@ -46,3 +46,22 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- PCManFM: frosted like Kitty. This fades the whole window, so keep it for apps without photos or video
+hl.window_rule({
+    name  = "frosted-files",
+    match = { class = "^pcmanfm$" },
+
+    opacity = "0.85 0.85",
+})
+
+-- Noctalia's bar, panels and pop-ups: blur behind them, and let only Noctalia animate them
+hl.layer_rule({
+    name  = "noctalia",
+    match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
+
+    blur         = true,
+    blur_popups  = true,
+    ignore_alpha = 0.5,
+    no_anim      = true,
+})

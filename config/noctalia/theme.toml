@@ -13,7 +13,7 @@ terminal_colors = "palette"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "qt", "kitty" ]
+    builtin_ids = [ "gtk3", "gtk4", "qt", "kitty", "hyprland" ]
     community_ids = []
     enable_builtin_templates = true
     enable_community_templates = true
