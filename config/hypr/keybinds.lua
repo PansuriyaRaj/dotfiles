@@ -15,19 +15,36 @@ local menu        = "noctalia msg panel-toggle launcher"
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })    -- tap Super alone
+
+-- Switch this workspace between scrolling and monocle (one full-size window)
+hl.bind(mainMod .. " + Tab", function ()
+    local ws = hl.get_active_workspace()
+    if not ws then return end
+    local new = ws.tiled_layout == "scrolling" and "monocle" or "scrolling"
+    hl.workspace_rule({ workspace = tostring(ws.id), layout = new })
+end)
 
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+-- Monocle has no left or right, so there they go to the previous or next window
+local function focusOrCycle(direction, cycle)
+    return function ()
+        local ws = hl.get_active_workspace()
+        if ws and ws.tiled_layout == "monocle" then
+            hl.dispatch(hl.dsp.layout(cycle))
+        else
+            hl.dispatch(hl.dsp.focus({ direction = direction }))
+        end
+    end
+end
+hl.bind(mainMod .. " + left",  focusOrCycle("left", "cycleprev"))
+hl.bind(mainMod .. " + right", focusOrCycle("right", "cyclenext"))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
