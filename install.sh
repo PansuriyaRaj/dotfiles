@@ -23,11 +23,18 @@ link() {
 }
 
 mkdir -p ~/.config
-for src in "$repo"/config/*/; do src=${src%/}; link "$src" ~/.config/"$(basename "$src")"; done
+for src in "$repo"/config/*/; do
+  src=${src%/}
+  app=$(basename "$src")
+  case $app in pcmanfm|libfm) continue ;; esac   # copied below, not linked
+  link "$src" ~/.config/"$app"
+done
 for src in "$repo"/home/*;    do link "$src" ~/."$(basename "$src")"; done
 
-# Apps rewrite this file, so it is copied, and only if you have none yet.
-if [ ! -e ~/.config/mimeapps.list ]; then
-  cp "$repo/config/mimeapps.list" ~/.config/
-  echo "copied  ~/.config/mimeapps.list"
-fi
+# Apps rewrite these all the time, so they are copied, and only if you have none yet.
+for name in mimeapps.list pcmanfm libfm; do
+  if [ ! -e ~/.config/"$name" ]; then
+    cp -r "$repo/config/$name" ~/.config/
+    echo "copied  ~/.config/$name"
+  fi
+done
