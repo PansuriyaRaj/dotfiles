@@ -1,0 +1,61 @@
+# Notifications, and the volume and brightness pop-ups
+
+[notification]
+background_opacity = 0.9700000286102295
+border = true
+border_color = "outline_variant"
+border_width = 1.0
+collapse_on_dismiss = true
+colorize_icons = false
+enable_daemon = true
+follow_focused_output = false
+group_by_app = true
+history_retention_hours = 0
+keep_dismissed_in_history = true
+layer = "overlay"
+max_visible = 0
+monitors = []
+newest_on_edge = false
+offset_x = 20
+offset_y = 8
+position = "top_right"
+scale = 1.0
+show_actions = true
+show_app_name = true
+show_progress_bar = true
+width = 360
+
+[osd]
+background_opacity = 0.9700000286102295
+border = true
+border_color = "outline_variant"
+border_width = 1.0
+enabled = true
+follow_focused_output = false
+hide_delay_ms = 1400
+monitors = []
+offset_x = 20
+offset_y = 8
+orientation = "horizontal"
+position = "top_center"
+position_vertical = "top_center"
+scale = 1.0
+
+    [osd.kinds]
+    bluetooth = true
+    brightness = true
+    caffeine = true
+    custom = true
+    dnd = true
+    keyboard_backlight = true
+    keyboard_layout = true
+    lock_keys = true
+    media = true
+    media_volume = true
+    nightlight = true
+    power_profile = true
+    privacy = true
+    volume = true
+    volume_input = true
+    volume_output = true
+    wifi = true
