@@ -7,6 +7,7 @@ config/vlc/vlc-qt-interface.conf
 # Noctalia makes these again whenever the theme changes
 config/hypr/noctalia.lua
 config/kitty/themes/noctalia.conf
+config/qt6ct/colors/
 
 # Safety net for private files and leftovers
 *.key
