@@ -26,9 +26,9 @@ hl.gesture({
     action = "workspace"
 })
 
--- Example per-device config
+-- This laptop reports brightness keys twice, so ignore the second report.
 -- See https://wiki.hypr.land/configuring/core/devices/ for more
 hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
+    name     = "video-bus",
+    keybinds = false,
 })
