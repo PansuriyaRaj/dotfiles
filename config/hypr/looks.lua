@@ -21,7 +21,7 @@ hl.config({
         -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
         allow_tearing = false,
 
-        layout = "scrolling",
+        layout = "dwindle",
     },
 
     decoration = {
@@ -98,10 +98,10 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     rounding    = 0,
 -- })
 
--- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
+-- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
-    scrolling = {
-        fullscreen_on_one_column = true,
+    dwindle = {
+        preserve_split = true, -- needed for Super+J
     },
 })
 

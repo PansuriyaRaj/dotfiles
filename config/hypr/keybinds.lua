@@ -24,16 +24,17 @@ hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })    -
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))    -- log out, restart, shut down
 
--- Switch this workspace between scrolling and monocle (one full-size window)
+-- Switch this workspace between dwindle (windows split the screen) and monocle (one full-size window)
 hl.bind(mainMod .. " + Tab", function ()
     local ws = hl.get_active_workspace()
     if not ws then return end
-    local new = ws.tiled_layout == "scrolling" and "monocle" or "scrolling"
+    local new = ws.tiled_layout == "dwindle" and "monocle" or "dwindle"
     hl.workspace_rule({ workspace = tostring(ws.id), layout = new })
 end)
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only: side by side, or top and bottom
 
 -- Move focus with mainMod + arrow keys
--- Monocle has no left or right, so there they go to the previous or next window
+-- Monocle shows one window at a time, so there they go to the previous or next window
 local function focusOrCycle(direction, cycle)
     return function ()
         local ws = hl.get_active_workspace()
@@ -46,8 +47,22 @@ local function focusOrCycle(direction, cycle)
 end
 hl.bind(mainMod .. " + left",  focusOrCycle("left", "cycleprev"))
 hl.bind(mainMod .. " + right", focusOrCycle("right", "cyclenext"))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + up",    focusOrCycle("up", "cycleprev"))
+hl.bind(mainMod .. " + down",  focusOrCycle("down", "cyclenext"))
+
+-- Resize with Super+Alt+arrows. In dwindle this moves the line between two windows
+hl.bind(mainMod .. " + ALT + left",  hl.dsp.window.resize({ x = -50, y = 0,   relative = true }), { repeating = true })
+hl.bind(mainMod .. " + ALT + right", hl.dsp.window.resize({ x = 50,  y = 0,   relative = true }), { repeating = true })
+hl.bind(mainMod .. " + ALT + up",    hl.dsp.window.resize({ x = 0,   y = -50, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + ALT + down",  hl.dsp.window.resize({ x = 0,   y = 50,  relative = true }), { repeating = true })
+
+-- Alt+Tab: switch between the windows of this workspace. Add Shift to go backwards
+hl.bind("ALT + Tab",         hl.dsp.exec_cmd("noctalia msg window-switcher hold current"))
+hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold current reverse"))
+
+-- Previous or next workspace on this screen
+hl.bind(mainMod .. " + CTRL + left",  hl.dsp.focus({ workspace = "m-1" }))
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "m+1" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
