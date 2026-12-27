@@ -53,7 +53,7 @@ umbriel_overview_type_to_launch_enabled = false
     [shell.keyboard_layout]
 
     [shell.launcher]
-    app_grid = false
+    app_grid = true
     auto_paste = "auto"
     categories = true
     category_icons_only = false
@@ -104,10 +104,10 @@ umbriel_overview_type_to_launch_enabled = false
     open_near_click_wallpaper = false
     polkit_placement = "floating"
     polkit_position = "center"
-    session_placement = "attached"
-    session_position = "auto"
+    session_placement = "floating"
+    session_position = "center"
     shadow = true
-    transparency_mode = "solid"
+    transparency_mode = "soft"
     wallpaper_placement = "attached"
     wallpaper_position = "auto"
     wallpaper_show_names = true
@@ -145,11 +145,13 @@ umbriel_overview_type_to_launch_enabled = false
     skip_annotate_on_copy_save = false
 
     [shell.session]
-    grid = false
+    grid = true
     grid_columns = 3
     show_shortcuts = true
 
+        # Sleep first, hibernate after 20 minutes, the same as closing the lid
         [shell.session.power]
+        suspend = "systemctl suspend-then-hibernate"
 
         [[shell.session.actions]]
         action = "lock"
@@ -179,31 +181,42 @@ umbriel_overview_type_to_launch_enabled = false
         countdown_seconds = 0.0
         enabled = true
         glyph = ""
-        label = ""
+        label = "Sleep"
         lockscreen_shortcut = ""
         shortcut = "3"
         variant = "default"
 
         [[shell.session.actions]]
-        action = "reboot"
-        command = ""
+        action = "command"
+        command = "systemctl hibernate"
         countdown_seconds = 0.0
         enabled = true
-        glyph = ""
-        label = ""
+        glyph = "snowflake"
+        label = "Hibernate"
         lockscreen_shortcut = ""
         shortcut = "4"
         variant = "default"
 
         [[shell.session.actions]]
-        action = "shutdown"
+        action = "reboot"
         command = ""
-        countdown_seconds = 0.0
+        countdown_seconds = 3.0
         enabled = true
         glyph = ""
-        label = ""
+        label = "Restart"
         lockscreen_shortcut = ""
         shortcut = "5"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        command = ""
+        countdown_seconds = 3.0
+        enabled = true
+        glyph = ""
+        label = "Shut down"
+        lockscreen_shortcut = ""
+        shortcut = "6"
         variant = "destructive"
 
     [shell.shadow]

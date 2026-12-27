@@ -7,7 +7,7 @@ order = [ "default" ]
     auto_hide = false
     auto_hide_delay_ms = 0
     auto_hide_reserve_space = false
-    background_opacity = 1.0
+    background_opacity = 0.9
     border = "outline_variant"
     border_width = 0.0
     capsule = false
@@ -22,42 +22,30 @@ order = [ "default" ]
     concave_edge_corners = true
     contact_shadow = false
     enabled = true
-    end = [
-        "media",
-        "tray",
-        "notifications",
-        "clipboard",
-        "network",
-        "bluetooth",
-        "volume",
-        "brightness",
-        "battery",
-        "control-center",
-        "session"
-    ]
+    end = [ "tray", "notifications", "battery" ]
     font_scale = 1.0
     font_weight = 500
     hover_highlight = true
     layer = "top"
     margin_edge = 0
-    margin_ends = 100
+    margin_ends = 0
     margin_opposite_edge = 0
     padding = 14
     panel_overlap = 1
     position = "top"
     radius = 12
-    radius_bottom_left = 12
-    radius_bottom_right = 12
-    radius_top_left = 12
-    radius_top_right = 12
+    radius_bottom_left = 10
+    radius_bottom_right = 10
+    radius_top_left = 0
+    radius_top_right = 0
     reserve_space = false
     scale = 1.0
     shadow = true
     show_on_workspace_switch = false
     show_tooltip = true
     smart_auto_hide = true
-    start = [ "launcher", "wallpaper", "workspaces" ]
-    thickness = 34
+    start = [ "control-center", "workspaces" ]
+    thickness = 30
     widget_spacing = 6
 
         [bar.default.dead_zone]

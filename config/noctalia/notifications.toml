@@ -1,19 +1,19 @@
 # Notifications, and the volume and brightness pop-ups
 
 [notification]
-background_opacity = 0.9700000286102295
+background_opacity = 0.9
 border = true
 border_color = "outline_variant"
 border_width = 1.0
 collapse_on_dismiss = true
 colorize_icons = false
 enable_daemon = true
-follow_focused_output = false
+follow_focused_output = true
 group_by_app = true
 history_retention_hours = 0
 keep_dismissed_in_history = true
 layer = "overlay"
-max_visible = 0
+max_visible = 3
 monitors = []
 newest_on_edge = false
 offset_x = 20
@@ -26,12 +26,12 @@ show_progress_bar = true
 width = 360
 
 [osd]
-background_opacity = 0.9700000286102295
+background_opacity = 0.9
 border = true
 border_color = "outline_variant"
 border_width = 1.0
 enabled = true
-follow_focused_output = false
+follow_focused_output = true
 hide_delay_ms = 1400
 monitors = []
 offset_x = 20
