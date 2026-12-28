@@ -92,21 +92,13 @@ force = false
 temperature_day = 6500
 temperature_night = 4000
 
-[plugin_settings]
+[plugin_settings."noctalia/wallhaven"]
+browser_placement = "floating"
+browser_position = "center"
 
 [plugins]
 auto_update = "all"
-enabled = []
-
-    [[plugins.source]]
-    enabled = true
-    kind = "git"
-    name = "official"
-
-    [[plugins.source]]
-    enabled = true
-    kind = "git"
-    name = "community"
+enabled = [ "noctalia/wallhaven" ]
 
 [storage]
 key_file = ""

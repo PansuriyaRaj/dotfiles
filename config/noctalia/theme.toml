@@ -25,7 +25,7 @@ wallpaper_scheme = "m3-content"
         post_hook = "dux-icons --palette ~/.cache/dux-icons/noctalia-palette.json --files-style color --app-style themed && cd ~/.local/share/icons/dux-icons && for d in scalable 16x16 22x22 24x24; do rm -r $d/apps && ln -s ../bare/apps $d/apps; done"
 
 [wallpaper]
-directory = ""
+directory = "~/Pictures/Wallpapers"
 directory_dark = ""
 directory_light = ""
 edge_smoothness = 0.30000001192092896

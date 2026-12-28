@@ -22,6 +22,8 @@ hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })    -- tap Super alone
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("noctalia msg panel-toggle noctalia/wallhaven:browser"))    -- find new wallpapers online
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))    -- choose from your own
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))    -- log out, restart, shut down
 
 -- Switch this workspace between dwindle (windows split the screen) and monocle (one full-size window)
@@ -31,7 +33,6 @@ hl.bind(mainMod .. " + Tab", function ()
     local new = ws.tiled_layout == "dwindle" and "monocle" or "dwindle"
     hl.workspace_rule({ workspace = tostring(ws.id), layout = new })
 end)
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only: side by side, or top and bottom
 
 -- Move focus with mainMod + arrow keys
 -- Monocle shows one window at a time, so there they go to the previous or next window
@@ -50,19 +51,27 @@ hl.bind(mainMod .. " + right", focusOrCycle("right", "cyclenext"))
 hl.bind(mainMod .. " + up",    focusOrCycle("up", "cycleprev"))
 hl.bind(mainMod .. " + down",  focusOrCycle("down", "cyclenext"))
 
+-- Swap this window with the one next to it
+hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.swap({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.swap({ direction = "down" }))
+
 -- Resize with Super+Alt+arrows. In dwindle this moves the line between two windows
 hl.bind(mainMod .. " + ALT + left",  hl.dsp.window.resize({ x = -50, y = 0,   relative = true }), { repeating = true })
 hl.bind(mainMod .. " + ALT + right", hl.dsp.window.resize({ x = 50,  y = 0,   relative = true }), { repeating = true })
 hl.bind(mainMod .. " + ALT + up",    hl.dsp.window.resize({ x = 0,   y = -50, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + ALT + down",  hl.dsp.window.resize({ x = 0,   y = 50,  relative = true }), { repeating = true })
 
--- Alt+Tab: switch between the windows of this workspace. Add Shift to go backwards
+-- Alt+Tab: switch between the windows of this workspace
 hl.bind("ALT + Tab",         hl.dsp.exec_cmd("noctalia msg window-switcher hold current"))
-hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold current reverse"))
 
 -- Previous or next workspace on this screen. Going right past the last one opens a new one
 hl.bind(mainMod .. " + CTRL + left",  hl.dsp.focus({ workspace = "r-1" }))
 hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "r+1" }))
+-- The same, and take the window along
+hl.bind(mainMod .. " + CTRL + SHIFT + left",  hl.dsp.window.move({ workspace = "r-1" }))
+hl.bind(mainMod .. " + CTRL + SHIFT + right", hl.dsp.window.move({ workspace = "r+1" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -72,9 +81,9 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- Scratchpad: a hidden workspace, on the ` key above Tab. Show or hide it, or send a window there without opening it
+hl.bind(mainMod .. " + grave",         hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
