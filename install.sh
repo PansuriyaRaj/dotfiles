@@ -38,3 +38,13 @@ for name in mimeapps.list pcmanfm libfm; do
     echo "copied  ~/.config/$name"
   fi
 done
+
+# File manager bookmarks, made here because they need the full home path. Only if you have none yet.
+bookmarks=~/.config/gtk-3.0/bookmarks
+if [ ! -e "$bookmarks" ]; then
+  mkdir -p ~/.config/gtk-3.0
+  for name in Documents Downloads Music Pictures Videos Projects; do
+    echo "file://$HOME/$name $name"
+  done > "$bookmarks"
+  echo "made    $bookmarks"
+fi
