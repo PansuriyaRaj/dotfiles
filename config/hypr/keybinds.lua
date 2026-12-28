@@ -60,9 +60,9 @@ hl.bind(mainMod .. " + ALT + down",  hl.dsp.window.resize({ x = 0,   y = 50,  re
 hl.bind("ALT + Tab",         hl.dsp.exec_cmd("noctalia msg window-switcher hold current"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold current reverse"))
 
--- Previous or next workspace on this screen
-hl.bind(mainMod .. " + CTRL + left",  hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "m+1" }))
+-- Previous or next workspace on this screen. Going right past the last one opens a new one
+hl.bind(mainMod .. " + CTRL + left",  hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "r+1" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -98,3 +98,8 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("noctalia msg media next"),     { lock
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("noctalia msg media toggle"),   { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("noctalia msg media toggle"),   { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })
+
+-- Screenshots, through Noctalia: an area, this screen, this window
+hl.bind("Print",               hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+hl.bind("SHIFT + Print",       hl.dsp.exec_cmd("noctalia msg screenshot-window"))
