@@ -20,7 +20,44 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })    -- tap Super alone
+-- Tap Super alone: the launcher, with the bar on the same screen. Both hide together
+local hideBar = "noctalia msg bar-auto-hide-set smart"
+local launcherOpen = false
+local launcherKeys = {}
+
+local function setLauncherOpen(open)
+    launcherOpen = open
+    for _, key in ipairs(launcherKeys) do key:set_enabled(open) end
+end
+
+hl.bind(mainMod .. " + SUPER_L", function ()
+    if launcherOpen then
+        hl.exec_cmd(hideBar .. " & " .. menu)
+    else
+        local screen = hl.get_active_monitor()
+        hl.exec_cmd("noctalia msg bar-auto-hide-set off default " .. (screen and screen.name or "") .. " & " .. menu)
+    end
+    setLauncherOpen(not launcherOpen)
+end, { release = true })
+
+-- Only while the launcher is open: Esc and Enter still reach it, and hide the bar at the same moment
+for _, key in ipairs({ "Escape", "Return" }) do
+    local bind = hl.bind(key, hl.dsp.exec_cmd(hideBar), { non_consuming = true })
+    bind:set_enabled(false)
+    table.insert(launcherKeys, bind)
+end
+
+-- Closed in another way, such as with the mouse
+hl.on("layer.closed", function (layer)
+    if not (launcherOpen and layer and layer.namespace == "noctalia-panel") then return end
+    -- Wait a moment: the launcher may only be taking the place of another panel
+    hl.timer(function ()
+        if launcherOpen and #hl.get_layers({ namespace = "noctalia-panel" }) == 0 then
+            hl.exec_cmd(hideBar)
+            setLauncherOpen(false)
+        end
+    end, { timeout = 50, type = "oneshot" })
+end)
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("noctalia msg panel-toggle noctalia/wallhaven:browser"))    -- find new wallpapers online
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))    -- choose from your own

@@ -45,7 +45,7 @@ umbriel_overview_type_to_launch_enabled = false
 
     [shell.animation]
     enabled = true
-    speed = 1.0
+    speed = 1.5
 
     [shell.greeter_sync]
     auto_sync = false
