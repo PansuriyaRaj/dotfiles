@@ -18,6 +18,12 @@ wallpaper_scheme = "m3-content"
     enable_builtin_templates = true
     enable_community_templates = true
 
+        # App icons: Dux in the wallpaper's colour, using its own copies without tiles
+        [theme.templates.user.dux-icons]
+        input_path = "templates/dux-icons.json"
+        output_path = "$XDG_CACHE_HOME/dux-icons/noctalia-palette.json"
+        post_hook = "dux-icons --palette ~/.cache/dux-icons/noctalia-palette.json --files-style color --app-style themed && cd ~/.local/share/icons/dux-icons && for d in scalable 16x16 22x22 24x24; do rm -r $d/apps && ln -s ../bare/apps $d/apps; done"
+
 [wallpaper]
 directory = ""
 directory_dark = ""

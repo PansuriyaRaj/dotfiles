@@ -15,3 +15,6 @@
 
 -- Noctalia: bar, launcher and notifications
 hl.on("hyprland.start", function () hl.exec_cmd("noctalia") end)
+
+-- Icons for GTK apps. Noctalia draws them in the wallpaper colours
+hl.on("hyprland.start", function () hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme dux-icons") end)
