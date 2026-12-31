@@ -35,7 +35,6 @@ on another machine.
 | `config/fastfetch` | Memory, disk, swap and a random saying when a terminal opens |
 | `config/micro` | Text editor |
 | `config/qt6ct` | Look of Qt apps |
-| `config/vlc` | Video player |
 | `config/pcmanfm`, `config/libfm` | File manager |
 | `config/mimeapps.list` | Which app opens which file |
 | `home` | Bash files |

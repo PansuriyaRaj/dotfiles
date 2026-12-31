@@ -2,7 +2,6 @@
 config/fish/fish_variables
 config/micro/buffers/
 config/micro/backups/
-config/vlc/vlc-qt-interface.conf
 
 # Noctalia makes these again whenever the theme changes
 config/hypr/noctalia.lua
