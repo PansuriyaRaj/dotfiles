@@ -47,6 +47,43 @@ hl.window_rule({
     float = true,
 })
 
+-- Small temporary windows float in the middle instead of being tiled.
+-- "hyprctl clients" shows the class (program name) and initialTitle of the open windows.
+-- Pop-ups that belong to another window, such as "Are you sure?"
+hl.window_rule({
+    name  = "float-popups",
+    match = { modal = true },
+
+    float  = true,
+    center = true,
+})
+
+-- System windows: open and save files, passwords, screen sharing
+hl.window_rule({
+    name  = "float-system-windows",
+    match = { class = "^(xdg-desktop-portal-gtk|gcr-prompter|.*pinentry.*|hyprland-share-picker)$" },
+
+    float  = true,
+    center = true,
+})
+
+-- Open and save windows remember their last size, which can be the whole screen, so give them one
+hl.window_rule({
+    name  = "size-system-file-windows",
+    match = { class = "^xdg-desktop-portal-gtk$" },
+
+    size = { "monitor_w*0.6", "monitor_h*0.7" },
+})
+
+-- Open and save windows that apps draw themselves
+hl.window_rule({
+    name  = "float-file-windows",
+    match = { initial_title = "^(Open|Save|Save As|(Open|Save|Choose|Select)( a)? (Files?|Folders?)|File Upload|Authentication Required)$" },
+
+    float  = true,
+    center = true,
+})
+
 -- PCManFM: frosted like Kitty. This fades the whole window, so keep it for apps without photos or video
 hl.window_rule({
     name  = "frosted-files",
