@@ -104,7 +104,7 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 -- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
     dwindle = {
-        preserve_split = true, -- needed for Super+J
+        preserve_split = true, -- a split stays side by side, or top and bottom, when its size changes
     },
 })
 
@@ -117,6 +117,8 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        on_focus_under_fullscreen      = 1,    -- with a full-size window, the next one becomes full-size too
+        exit_window_retains_fullscreen = 1,    -- and closing it keeps the next one full-size
     },
 })
 

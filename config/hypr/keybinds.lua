@@ -63,30 +63,20 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("noctalia msg panel-toggle noctalia/w
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))    -- choose from your own
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))    -- log out, restart, shut down
 
--- Switch this workspace between dwindle (windows split the screen) and monocle (one full-size window)
-hl.bind(mainMod .. " + Tab", function ()
-    local ws = hl.get_active_workspace()
-    if not ws then return end
-    local new = ws.tiled_layout == "dwindle" and "monocle" or "dwindle"
-    hl.workspace_rule({ workspace = tostring(ws.id), layout = new })
-end)
+-- Switch between split windows and one full-size window
+hl.bind(mainMod .. " + Tab", hl.dsp.window.fullscreen({ mode = "maximized" }))
 
--- Move focus with mainMod + arrow keys
--- Monocle shows one window at a time, so there they go to the previous or next window
-local function focusOrCycle(direction, cycle)
-    return function ()
-        local ws = hl.get_active_workspace()
-        if ws and ws.tiled_layout == "monocle" then
-            hl.dispatch(hl.dsp.layout(cycle))
-        else
-            hl.dispatch(hl.dsp.focus({ direction = direction }))
-        end
-    end
-end
-hl.bind(mainMod .. " + left",  focusOrCycle("left", "cycleprev"))
-hl.bind(mainMod .. " + right", focusOrCycle("right", "cyclenext"))
-hl.bind(mainMod .. " + up",    focusOrCycle("up", "cycleprev"))
-hl.bind(mainMod .. " + down",  focusOrCycle("down", "cyclenext"))
+-- Move focus with mainMod + arrow keys. The arrows stay on this screen, and also work with a full-size window
+hl.config({
+    binds = {
+        window_direction_monitor_fallback = false,
+        movefocus_cycles_fullscreen = true,
+    },
+})
+hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Swap this window with the one next to it
 hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.swap({ direction = "left" }))
