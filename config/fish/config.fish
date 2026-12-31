@@ -27,6 +27,13 @@ if status is-interactive
         echo $folder(string pad --width $space -- "$git")
         echo -n $arrow(set_color normal)
     end
+
+    # Free disk space. It does not ask first; mark a package as wanted with "sudo pacman -D --asexplicit name"
+    function cleanup --description "Remove unneeded packages and old package files"
+        yay -Yc --noconfirm     # packages nothing needs any more
+        sudo paccache -rk2      # keep the last two versions of each package
+        sudo paccache -ruk0     # and none of the removed ones
+    end
 end
 
 # Text editor for git and other programs
