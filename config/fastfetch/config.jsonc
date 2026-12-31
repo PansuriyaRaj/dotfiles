@@ -3,9 +3,8 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "file",
-    "source": "~/.config/fastfetch/logo.txt",
-    "color": { "1": "green" },
+    "source": "arch_small",
+    "color": { "1": "green", "2": "green", "3": "green" },
     "padding": { "top": 1, "left": 2, "right": 3 }
   },
   "display": {
@@ -20,6 +19,7 @@
     }
   },
   "modules": [
+    "break",   // start one line below the tip of the logo
     "break",
     // Bars turn yellow above 70% and red above 90%
     {
@@ -41,7 +41,7 @@
       "format": "{percentage-bar}  {used>10} / {total>9}",
       "percent": { "green": 70, "yellow": 90 }
     },
-    // Divider: {#1;30} is the dim grey of the empty bars, {#1;32} the wallpaper colour
+    // {#1;30} is the dim grey of the empty bars, {#1;32} the wallpaper colour
     { "type": "custom", "format": "{#1;30}──────────────────────  {#1;32}󰝗  {#1;30}──────────────────────" },
     // A random saying of up to 160 letters (-s), wrapped by fmt to the width of the line above.
     // About 40% jokes (humorists to medicine), 35% science, 25% quotes (wisdom).
