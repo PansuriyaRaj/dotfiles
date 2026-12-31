@@ -32,6 +32,7 @@ on another machine.
 | `config/noctalia` | Noctalia: bar, launcher, panels, notifications, lock screen, theme |
 | `config/kitty` | Terminal |
 | `config/fish` | Shell used inside Kitty |
+| `config/fastfetch` | Memory, disk, swap and a random saying when a terminal opens |
 | `config/micro` | Text editor |
 | `config/qt6ct` | Look of Qt apps |
 | `config/vlc` | Video player |

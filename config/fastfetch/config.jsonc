@@ -1,0 +1,58 @@
+// Shown when a terminal opens; fish starts it from config/fish/config.fish.
+// Colour names are Kitty's slots, which Noctalia fills from the wallpaper. {#90} is grey.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": { "1": "green" },
+    "padding": { "top": 1, "left": 2, "right": 3 }
+  },
+  "display": {
+    "separator": "",
+    "color": { "keys": "green" },
+    "percent": { "type": ["num", "bar", "bar-monochrome"] },   // the whole bar changes colour
+    "bar": {
+      "width": 14,
+      "border": null,
+      "char": { "elapsed": "━", "total": "━" },
+      "color": { "elapsed": "auto", "total": "bright_black" }
+    }
+  },
+  "modules": [
+    "break",
+    // Bars turn yellow above 70% and red above 90%
+    {
+      "type": "memory",
+      "key": "󰍛  memory  ",
+      "format": "{percentage-bar}  {used>10} / {total>9}",
+      "percent": { "green": 70, "yellow": 90 }
+    },
+    {
+      "type": "disk",
+      "folders": "/",
+      "key": "󰋊  disk    ",
+      "format": "{size-percentage-bar}  {size-used>10} / {size-total>9}",
+      "percent": { "green": 70, "yellow": 90 }
+    },
+    {
+      "type": "swap",
+      "key": "󰓡  swap    ",
+      "format": "{percentage-bar}  {used>10} / {total>9}",
+      "percent": { "green": 70, "yellow": 90 }
+    },
+    // Divider: {#1;30} is the dim grey of the empty bars, {#1;32} the wallpaper colour
+    { "type": "custom", "format": "{#1;30}──────────────────────  {#1;32}󰝗  {#1;30}──────────────────────" },
+    // A random saying of up to 160 letters (-s), wrapped by fmt to the width of the line above.
+    // About 40% jokes (humorists to medicine), 35% science, 25% quotes (wisdom).
+    // The shares come from how many short sayings each topic has, so adding or removing a topic shifts them.
+    {
+      "type": "command",
+      "key": "{#0}",
+      "text": "fortune -s humorists food kids pets medicine science wisdom | fmt -w 49",
+      "splitLines": true,
+      "format": "{#3;90}{result}"
+    },
+    "break"
+  ]
+}
