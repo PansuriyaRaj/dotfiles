@@ -86,6 +86,7 @@ All of them are in `config/hypr/keybinds.lua`.
 | Super + Shift + 1 to 0 | Send the window there |
 | Super + Ctrl + Left / Right | Previous or next workspace |
 | Super + Ctrl + Shift + Left / Right | The same, and take the window along |
+| Super + S | Send the window to the other screen |
 | Super + scroll | Go through the open workspaces |
 | Super + ` | Show or hide the scratchpad, a hidden workspace |
 | Super + Shift + ` | Send the window to the scratchpad |

@@ -118,8 +118,6 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
-        on_focus_under_fullscreen      = 1,    -- with a full-size window, the next one becomes full-size too
-        exit_window_retains_fullscreen = 1,    -- and closing it keeps the next one full-size
     },
 })
 

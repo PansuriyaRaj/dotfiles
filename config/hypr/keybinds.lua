@@ -63,20 +63,23 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("noctalia msg panel-toggle noctalia/w
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))    -- choose from your own
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))    -- log out, restart, shut down
 
--- Switch between split windows and one full-size window
-hl.bind(mainMod .. " + Tab", hl.dsp.window.fullscreen({ mode = "maximized" }))
+-- Switch this workspace between split windows (dwindle) and one full-size window (monocle).
+-- The mode belongs to the workspace, so it stays when windows are moved in or out
+hl.bind(mainMod .. " + Tab", function ()
+    local ws = hl.get_active_workspace()
+    if not ws then return end
+    hl.workspace_rule({ workspace = tostring(ws.id), layout = ws.tiled_layout == "monocle" and "dwindle" or "monocle" })
+end)
 
--- Move focus with mainMod + arrow keys. The arrows stay on this screen, and also work with a full-size window
-hl.config({
-    binds = {
-        window_direction_monitor_fallback = false,
-        movefocus_cycles_fullscreen = true,
-    },
-})
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+-- Move focus with mainMod + arrow keys, on this screen only. With one full-size window: the previous or next one
+hl.config({ binds = { window_direction_monitor_fallback = false } })
+for key, step in pairs({ left = "cycleprev", right = "cyclenext", up = "cycleprev", down = "cyclenext" }) do
+    hl.bind(mainMod .. " + " .. key, function ()
+        local ws = hl.get_active_workspace()
+        local full = ws and ws.tiled_layout == "monocle"
+        hl.dispatch(full and hl.dsp.layout(step) or hl.dsp.focus({ direction = key }))
+    end)
+end
 
 -- Swap this window with the one next to it
 hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.swap({ direction = "left" }))
@@ -107,6 +110,9 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
+
+-- Send the window to the other screen, to the workspace open there, and go with it
+hl.bind(mainMod .. " + S", hl.dsp.window.move({ monitor = "+1" }))
 
 -- Scratchpad: a hidden workspace, on the ` key above Tab. Show or hide it, or send a window there without opening it
 hl.bind(mainMod .. " + grave",         hl.dsp.workspace.toggle_special("magic"))
