@@ -10,7 +10,7 @@ shell_mode = "follow"
 source = "wallpaper"
 sync_color_scheme = true
 terminal_colors = "palette"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "qt", "kitty", "hyprland" ]
